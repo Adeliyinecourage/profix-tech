@@ -256,7 +256,17 @@ async function seed() {
     overrideAccess: true,
   })
 
-  console.info(`Demo seed complete: ${demoServices.length} services and Site Settings updated.`)
+  const verification = await payload.find({
+    collection: 'services',
+    where: { _status: { equals: 'published' } },
+    limit: 200,
+    depth: 0,
+    draft: false,
+    overrideAccess: true,
+  })
+
+  console.info(`Demo seed complete. Published services visible in this database: ${verification.totalDocs}.`)
+  console.info('Open /admin/collections/services to manage the service records.')
 }
 
 seed().catch((error) => {
