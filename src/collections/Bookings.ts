@@ -1,17 +1,30 @@
 import type { CollectionConfig } from 'payload'
-import { anyoneCreate, isStaff } from '@/access'
+import { anyoneCreate, canHandleCustomers, canHandleCustomersField, isAdmin } from '@/access'
 
-const staffOnly = { create: ({ req: { user } }: { req: { user?: unknown } }) => Boolean(user), read: ({ req: { user } }: { req: { user?: unknown } }) => Boolean(user), update: ({ req: { user } }: { req: { user?: unknown } }) => Boolean(user) }
+const customerStaffFieldAccess = {
+  read: canHandleCustomersField,
+  create: canHandleCustomersField,
+  update: canHandleCustomersField,
+}
 
 export const Bookings: CollectionConfig = {
   slug: 'bookings',
   labels: { singular: 'Repair booking', plural: 'Repair bookings' },
   admin: {
     useAsTitle: 'reference',
-    defaultColumns: ['reference', 'customerName', 'deviceType', 'status', 'preferredDate'],
+    description: 'Track customer repair requests from first contact through collection.',
+    defaultColumns: ['reference', 'customerName', 'phone', 'deviceType', 'model', 'status', 'createdAt'],
+    defaultSort: '-createdAt',
+    listSearchableFields: ['reference', 'customerName', 'phone', 'email', 'model'],
     group: 'Customers',
   },
-  access: { create: anyoneCreate, read: isStaff, update: isStaff, delete: isStaff },
+  // Customers can submit bookings. Only admins and technicians can view or process them.
+  access: {
+    create: anyoneCreate,
+    read: canHandleCustomers,
+    update: canHandleCustomers,
+    delete: isAdmin,
+  },
   hooks: {
     beforeValidate: [
       ({ data, operation }) => {
@@ -25,7 +38,13 @@ export const Bookings: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'reference', type: 'text', unique: true, index: true, admin: { readOnly: true, position: 'sidebar', description: 'Generated automatically.' } },
+    {
+      name: 'reference',
+      type: 'text',
+      unique: true,
+      index: true,
+      admin: { readOnly: true, position: 'sidebar', description: 'Generated automatically for tracking.' },
+    },
     { name: 'customerName', type: 'text', required: true, maxLength: 120 },
     { name: 'phone', type: 'text', required: true, maxLength: 30 },
     { name: 'email', type: 'email' },
@@ -44,16 +63,20 @@ export const Bookings: CollectionConfig = {
     },
     { name: 'brand', type: 'text', maxLength: 80 },
     { name: 'model', type: 'text', maxLength: 120 },
-    { name: 'issueCategory', type: 'select', options: [
-      { label: 'Cracked or faulty screen', value: 'screen' },
-      { label: 'Will not power on', value: 'no-power' },
-      { label: 'Charging problem', value: 'charging' },
-      { label: 'Water damage', value: 'water' },
-      { label: 'Software or OS issue', value: 'software' },
-      { label: 'Data recovery', value: 'data-recovery' },
-      { label: 'Motherboard or board-level fault', value: 'board-level' },
-      { label: 'Other', value: 'other' },
-    ] },
+    {
+      name: 'issueCategory',
+      type: 'select',
+      options: [
+        { label: 'Cracked or faulty screen', value: 'screen' },
+        { label: 'Will not power on', value: 'no-power' },
+        { label: 'Charging problem', value: 'charging' },
+        { label: 'Water damage', value: 'water' },
+        { label: 'Software or OS issue', value: 'software' },
+        { label: 'Data recovery', value: 'data-recovery' },
+        { label: 'Motherboard or board-level fault', value: 'board-level' },
+        { label: 'Other', value: 'other' },
+      ],
+    },
     { name: 'issueDescription', type: 'textarea', required: true, maxLength: 4000 },
     {
       name: 'serviceMode',
@@ -64,11 +87,15 @@ export const Bookings: CollectionConfig = {
         { label: 'Pickup / on-site visit', value: 'pickup' },
       ],
     },
-    { name: 'location', type: 'select', options: [
-      { label: 'Accra', value: 'accra' },
-      { label: 'Bolgatanga', value: 'bolgatanga' },
-      { label: 'Other', value: 'other' },
-    ] },
+    {
+      name: 'location',
+      type: 'select',
+      options: [
+        { label: 'Accra', value: 'accra' },
+        { label: 'Bolgatanga', value: 'bolgatanga' },
+        { label: 'Other', value: 'other' },
+      ],
+    },
     { name: 'preferredDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly' } } },
     {
       name: 'status',
@@ -78,17 +105,28 @@ export const Bookings: CollectionConfig = {
         { label: 'Received', value: 'received' },
         { label: 'Confirmed', value: 'confirmed' },
         { label: 'Diagnosing', value: 'diagnosing' },
-        { label: 'Awaiting approval', value: 'awaiting-approval' },
-        { label: 'Repairing', value: 'repairing' },
+        { label: 'Awaiting customer approval', value: 'awaiting-approval' },
+        { label: 'Repair in progress', value: 'repairing' },
         { label: 'Ready for collection', value: 'ready' },
         { label: 'Completed', value: 'completed' },
         { label: 'Cancelled', value: 'cancelled' },
       ],
-      admin: { position: 'sidebar' },
-      access: { create: staffOnly.create },
+      admin: { position: 'sidebar', description: 'Update this as the repair progresses.' },
+      access: { create: canHandleCustomersField, update: canHandleCustomersField },
     },
-    { name: 'quotedPrice', type: 'number', min: 0, access: staffOnly, admin: { description: 'GHS' } },
-    { name: 'internalNotes', type: 'textarea', access: staffOnly },
+    {
+      name: 'quotedPrice',
+      type: 'number',
+      min: 0,
+      access: customerStaffFieldAccess,
+      admin: { description: 'Quote in Ghana cedis (GHS). Visible only to admins and technicians.' },
+    },
+    {
+      name: 'internalNotes',
+      type: 'textarea',
+      access: customerStaffFieldAccess,
+      admin: { description: 'Private workshop notes. Never shared with the customer.' },
+    },
     { name: 'consent', type: 'checkbox', required: true },
   ],
 }
