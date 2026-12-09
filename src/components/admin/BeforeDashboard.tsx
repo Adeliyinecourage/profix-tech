@@ -15,7 +15,7 @@ async function getMetric(
   label: string,
   href: string,
   description: string,
-  where?: Record<string, unknown>,
+  where?: { status: { equals: string } },
 ): Promise<Metric> {
   try {
     const result = await payload.count({
