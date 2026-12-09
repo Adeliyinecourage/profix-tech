@@ -18,3 +18,10 @@ export const publishedOrStaff: Access = ({ req: { user } }) => {
 
 /** Anyone may create (public forms), only staff may read or change. */
 export const anyoneCreate: Access = () => true
+
+/** Admins and technicians may handle customer requests. */
+export const canHandleCustomers: Access = ({ req: { user } }) =>
+  user?.role === 'admin' || user?.role === 'technician'
+
+export const canHandleCustomersField: FieldAccess = ({ req: { user } }) =>
+  user?.role === 'admin' || user?.role === 'technician'
