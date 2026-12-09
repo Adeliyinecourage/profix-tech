@@ -87,3 +87,4 @@ src/
 5. Business functionality (booking, enquiries, quotations, shop, blog)
 6. Quality assurance
 7. Deployment on profixgh.com
+# profix-tech
