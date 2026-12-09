@@ -15,6 +15,7 @@ export function RepairBookingForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const formElement = event.currentTarget
     setSubmitting(true)
     setError('')
     setReference('')
@@ -54,7 +55,7 @@ export function RepairBookingForm() {
       }
 
       setReference(result.doc?.reference || 'Your request has been received')
-      event.currentTarget.reset()
+      formElement.reset()
     } catch (submissionError) {
       setError(submissionError instanceof Error ? submissionError.message : 'Something went wrong. Please try again.')
     } finally {
