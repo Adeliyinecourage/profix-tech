@@ -15,6 +15,7 @@ export function SiteHeader() {
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="/services">What we do</a>
+            <a href="/book-repair">Book a repair</a>
             <a href="/about">About us</a>
             <a href="/#projects">Our work</a>
           </nav>
