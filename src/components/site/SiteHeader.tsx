@@ -15,18 +15,20 @@ async function getMenuServices(): Promise<MenuService[]> {
       depth: 0,
       draft: false,
     })
+
     return result.docs.map((service) => ({
       id: service.id,
       title: service.title,
       slug: service.slug,
       department: service.department,
     }))
-  } catch {
+  } catch (error) {
+    console.error('Unable to load published services for navigation:', error)
     return []
   }
 }
 
-function MenuContents({ services }: { services: MenuService[] }) {
+function ServicesMenuContent({ services }: { services: MenuService[] }) {
   const groups = serviceDepartments
     .map((department) => ({
       ...department,
@@ -35,23 +37,27 @@ function MenuContents({ services }: { services: MenuService[] }) {
     .filter((group) => group.services.length > 0)
 
   return (
-    <>
+    <div className="mega-menu-inner">
       <div className="mega-menu-top">
         <div>
-          <span className="mega-eyebrow">WHAT WE DO</span>
+          <span className="mega-eyebrow">PROFIX TECH / SERVICES</span>
           <strong>Technology, handled.</strong>
-          <p>Explore our services by area of expertise.</p>
+          <p>Explore our capabilities, from device repairs to connected business systems.</p>
         </div>
-        <a className="mega-view-all" href="/services">View all services <span aria-hidden="true">↗</span></a>
+        <a className="mega-view-all" href="/services">Explore all services <span aria-hidden="true">↗</span></a>
       </div>
-      {groups.length > 0 ? (
+      {groups.length ? (
         <div className="mega-menu-grid">
           {groups.map((group) => (
             <section className="mega-menu-group" key={group.value}>
               <h3>{group.label}</h3>
               <ul>
                 {group.services.map((service) => (
-                  <li key={service.id}><a href={`/services/${service.slug}`}>{service.title}<span aria-hidden="true">↗</span></a></li>
+                  <li key={service.id}>
+                    <a href={`/services/${service.slug}`}>
+                      {service.title}<span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -60,21 +66,21 @@ function MenuContents({ services }: { services: MenuService[] }) {
       ) : (
         <div className="mega-empty">
           <p>Our service catalogue is being updated.</p>
-          <a href="/services">Explore the services page ↗</a>
+          <a href="/services">View the services directory ↗</a>
         </div>
       )}
-    </>
+    </div>
   )
 }
 
 function DesktopServicesMenu({ services }: { services: MenuService[] }) {
   return (
     <div className="desktop-services-dropdown">
-      <a className="desktop-services-trigger" href="/services">
+      <a className="desktop-services-trigger" href="/services" aria-haspopup="true">
         Services <span className="nav-chevron" aria-hidden="true">⌄</span>
       </a>
       <div className="mega-menu">
-        <MenuContents services={services} />
+        <ServicesMenuContent services={services} />
       </div>
     </div>
   )
@@ -82,10 +88,22 @@ function DesktopServicesMenu({ services }: { services: MenuService[] }) {
 
 function MobileServicesMenu({ services }: { services: MenuService[] }) {
   return (
-    <details className="nav-dropdown">
+    <details className="mobile-services-dropdown">
       <summary>Services <span className="nav-chevron" aria-hidden="true">⌄</span></summary>
-      <div className="mega-menu">
-        <MenuContents services={services} />
+      <div className="mobile-services-content">
+        <a className="mobile-all-services" href="/services">All services <span aria-hidden="true">↗</span></a>
+        {serviceDepartments.map((department) => {
+          const items = services.filter((service) => service.department === department.value)
+          if (!items.length) return null
+          return (
+            <section className="mobile-service-group" key={department.value}>
+              <h3>{department.label}</h3>
+              {items.map((service) => (
+                <a key={service.id} href={`/services/${service.slug}`}>{service.title}</a>
+              ))}
+            </section>
+          )
+        })}
       </div>
     </details>
   )
@@ -108,21 +126,26 @@ export async function SiteHeader() {
             <span className="brand-mark">P<span>F</span></span>
             <span className="brand-name">ProFix<span>Tech</span></span>
           </a>
+
           <nav className="desktop-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
             <DesktopServicesMenu services={services} />
-            <a href="/book-repair">Book a repair</a>
-            <a href="/about">About us</a>
-            <a href="/#projects">Our work</a>
+            <a href="/book-repair">Repairs</a>
+            <a href="/about">About</a>
+            <a href="/#projects">Projects</a>
           </nav>
-          <a className="nav-cta" href="/contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+
+          <a className="nav-cta" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
+
           <details className="mobile-nav">
-            <summary aria-label="Open navigation menu"><span aria-hidden="true">☰</span></summary>
+            <summary aria-label="Open navigation menu"><span className="menu-icon" aria-hidden="true"><i /><i /><i /></span></summary>
             <div className="mobile-nav-panel">
+              <a href="/">Home</a>
               <MobileServicesMenu services={services} />
-              <a href="/book-repair">Book a repair</a>
-              <a href="/about">About us</a>
-              <a href="/#projects">Our work</a>
-              <a href="/contact">Contact</a>
+              <a href="/book-repair">Repairs</a>
+              <a href="/about">About</a>
+              <a href="/#projects">Projects</a>
+              <a href="/contact">Contact us</a>
             </div>
           </details>
         </div>
