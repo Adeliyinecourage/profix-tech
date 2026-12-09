@@ -483,3 +483,41 @@ img { display: block; width: 100%; }
   .nav-dropdown { position: static; }
   .mega-menu { top: 100%; left: 50%; transform: translateX(-50%); }
 }
+
+
+/* Desktop Services menu: hover and keyboard-focus reveal. */
+@media (min-width: 641px) {
+  .desktop-services-dropdown {
+    position: static;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  .desktop-services-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #526075;
+    font-size: 12px;
+    font-weight: 600;
+    transition: color .2s ease;
+  }
+  .desktop-services-trigger:hover,
+  .desktop-services-dropdown:hover > .desktop-services-trigger,
+  .desktop-services-dropdown:focus-within > .desktop-services-trigger {
+    color: var(--blue);
+  }
+  .desktop-services-dropdown > .mega-menu {
+    top: 100%;
+    left: 50%;
+    display: none;
+    transform: translateX(-50%);
+  }
+  .desktop-services-dropdown:hover > .mega-menu,
+  .desktop-services-dropdown:focus-within > .mega-menu {
+    display: block;
+  }
+}
+.mobile-nav-panel .nav-dropdown {
+  position: relative;
+}
