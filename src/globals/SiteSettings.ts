@@ -13,7 +13,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'logo',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Main brand logo used in the website header and footer. Prefer a transparent PNG or SVG.' },
+      admin: { description: 'Main brand logo used in the website header and footer. Prefer a transparent PNG or WebP file with enough clear space around the mark.' },
     },
     {
       type: 'group',
