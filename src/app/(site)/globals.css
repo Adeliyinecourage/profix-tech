@@ -477,3 +477,9 @@ img { display: block; width: 100%; }
   .nav-wrap { position: relative; }
   .nav-cta { margin-left: auto; margin-right: 10px; }
 }
+
+/* Anchor the desktop mega panel to the full header, not the Services label. */
+@media (min-width: 641px) {
+  .nav-dropdown { position: static; }
+  .mega-menu { top: 100%; left: 50%; transform: translateX(-50%); }
+}
