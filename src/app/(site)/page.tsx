@@ -4,42 +4,42 @@ import { getPayload } from 'payload'
 const services = [
   {
     number: '01',
-    slug: 'device-repair-maintenance',
+    slug: '',
     title: 'Device repair & maintenance',
     description: 'Professional diagnostics and repair for smartphones, laptops, desktops and printers.',
     tags: ['Phones & iPhones', 'Laptops & desktops', 'Data recovery'],
   },
   {
     number: '02',
-    slug: 'board-level-engineering',
+    slug: '',
     title: 'Board-level engineering',
     description: 'Advanced motherboard diagnostics, component-level fault finding and microsoldering.',
     tags: ['Motherboard repair', 'Microsoldering', 'Board diagnostics'],
   },
   {
     number: '03',
-    slug: 'it-infrastructure',
+    slug: '',
     title: 'IT infrastructure',
     description: 'Reliable connectivity and network systems designed around the way your organisation works.',
     tags: ['Structured cabling', 'Network setup', 'IT support'],
   },
   {
     number: '04',
-    slug: 'security-systems',
+    slug: '',
     title: 'Security systems',
     description: 'Practical security installations that help protect people, property and operations.',
     tags: ['CCTV', 'Access control', 'Electric fencing'],
   },
   {
     number: '05',
-    slug: 'automation',
+    slug: '',
     title: 'Automation',
     description: 'Smarter access and everyday operations through dependable automation solutions.',
     tags: ['Automatic gates', 'Gate motors', 'System integration'],
   },
   {
     number: '06',
-    slug: 'digital-solutions-technology',
+    slug: '',
     title: 'Digital solutions & technology',
     description: 'Digital tools, creative services and carefully selected technology for work and life.',
     tags: ['Web & software', 'Graphics design', 'Devices & accessories'],
@@ -164,7 +164,7 @@ export default async function HomePage() {
           </div>
           <div className="services-grid">
             {homepageServices.map((service) => (
-              <a className="service-card" href={\`/services/\${service.slug}\`} key={service.number}>
+              <a className="service-card" href={service.slug ? '/services/' + service.slug : '/services'} key={service.number}>
                 <div className="service-top"><span>{service.number}</span><span className="service-arrow" aria-hidden="true">↗</span></div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
