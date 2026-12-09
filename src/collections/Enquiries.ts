@@ -14,7 +14,6 @@ export const Enquiries: CollectionConfig = {
     useAsTitle: 'name',
     description: 'Follow up on general questions, product enquiries and corporate quotation requests.',
     defaultColumns: ['name', 'type', 'phone', 'email', 'status', 'createdAt'],
-    defaultSort: '-createdAt',
     listSearchableFields: ['name', 'email', 'phone', 'company', 'message'],
     group: 'Customers',
   },
