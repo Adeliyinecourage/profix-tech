@@ -109,8 +109,22 @@ function MobileServicesMenu({ services }: { services: MenuService[] }) {
   )
 }
 
+async function getBrandLogo() {
+  try {
+    const payload = await getPayload({ config })
+    const settings = await payload.findGlobal({ slug: 'site-settings', depth: 1 })
+    const logo = settings.logo
+    if (logo && typeof logo === 'object' && 'url' in logo && typeof logo.url === 'string') {
+      return { url: logo.url, alt: 'ProFix Tech logo' }
+    }
+  } catch (error) {
+    console.error('Unable to load the ProFix Tech logo:', error)
+  }
+  return null
+}
+
 export async function SiteHeader() {
-  const services = await getMenuServices()
+  const [services, logo] = await Promise.all([getMenuServices(), getBrandLogo()])
 
   return (
     <>
@@ -123,8 +137,14 @@ export async function SiteHeader() {
       <header className="site-header">
         <div className="container nav-wrap">
           <a className="brand" href="/" aria-label="ProFix Tech home">
-            <span className="brand-mark">P<span>F</span></span>
-            <span className="brand-name">ProFix<span>Tech</span></span>
+            {logo ? (
+              <img className="brand-logo" src={logo.url} alt={logo.alt} />
+            ) : (
+              <>
+                <span className="brand-mark">P<span>F</span></span>
+                <span className="brand-name">ProFix<span>Tech</span></span>
+              </>
+            )}
           </a>
 
           <nav className="desktop-nav" aria-label="Main navigation">
