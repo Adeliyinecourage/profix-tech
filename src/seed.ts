@@ -269,7 +269,9 @@ async function seed() {
   console.info('Open /admin/collections/services to manage the service records.')
 }
 
-seed().catch((error) => {
+try {
+  await seed()
+} catch (error) {
   console.error('Demo seed failed:', error)
   process.exitCode = 1
-})
+}
