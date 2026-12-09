@@ -246,7 +246,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SiteFooter />ooter>
+      <SiteFooter />
     </main>
   )
 }
