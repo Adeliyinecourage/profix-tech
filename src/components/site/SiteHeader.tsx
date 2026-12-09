@@ -94,6 +94,16 @@ export async function SiteHeader() {
             <a href="/#projects">Our work</a>
           </nav>
           <a className="nav-cta" href="/contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+          <details className="mobile-nav">
+            <summary aria-label="Open navigation menu"><span aria-hidden="true">☰</span></summary>
+            <div className="mobile-nav-panel">
+              <ServicesMenu services={services} />
+              <a href="/book-repair">Book a repair</a>
+              <a href="/about">About us</a>
+              <a href="/#projects">Our work</a>
+              <a href="/contact">Contact</a>
+            </div>
+          </details>
         </div>
       </header>
     </>
