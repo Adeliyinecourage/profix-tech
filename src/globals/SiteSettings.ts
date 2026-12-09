@@ -9,7 +9,22 @@ export const SiteSettings: GlobalConfig = {
   fields: [
     { name: 'companyName', type: 'text', defaultValue: 'ProFix Tech', required: true },
     { name: 'tagline', type: 'text', defaultValue: 'Fix. Build. Connect.' },
-    { name: 'logo', type: 'upload', relationTo: 'media' },
+    {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Main brand logo used in the website header and footer. Prefer a transparent PNG or SVG.' },
+    },
+    {
+      type: 'group',
+      name: 'homepageImages',
+      label: 'Homepage images',
+      fields: [
+        { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { description: 'Main homepage hero photo.' } },
+        { name: 'detailImage', type: 'upload', relationTo: 'media', admin: { description: 'Small overlapping image in the homepage hero.' } },
+        { name: 'projectImage', type: 'upload', relationTo: 'media', admin: { description: 'Large image in the homepage project showcase.' } },
+      ],
+    },
     {
       type: 'group',
       name: 'contact',
