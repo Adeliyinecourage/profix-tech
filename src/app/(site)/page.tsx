@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
 
 const services = [
   {
@@ -92,12 +93,12 @@ async function getHomepageImages() {
         projectImage?: { url?: string } | string | null
       }
     }).homepageImages
-    const url = (image: { url?: string } | string | null | undefined) =>
-      typeof image === 'object' && image !== null && typeof image.url === 'string' ? image.url : fallback.heroImage
+    const url = (image: { url?: string } | string | null | undefined, defaultUrl: string) =>
+      typeof image === 'object' && image !== null && typeof image.url === 'string' ? image.url : defaultUrl
     return {
-      heroImage: url(imageGroup?.heroImage) || fallback.heroImage,
-      detailImage: url(imageGroup?.detailImage) || fallback.detailImage,
-      projectImage: url(imageGroup?.projectImage) || fallback.projectImage,
+      heroImage: url(imageGroup?.heroImage, fallback.heroImage),
+      detailImage: url(imageGroup?.detailImage, fallback.detailImage),
+      projectImage: url(imageGroup?.projectImage, fallback.projectImage),
     }
   } catch (error) {
     console.error('Unable to load homepage images from Site Settings:', error)
@@ -245,18 +246,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <a className="brand footer-brand" href="#">
-            <span className="brand-mark">P<span>F</span></span>
-            <span className="brand-name">ProFix<span>Tech</span></span>
-          </a>
-          <p>Practical technology.<br />Built around you.</p>
-          <div className="footer-links"><a href="#services">Solutions</a><a href="#about">About</a><a href="#projects">Our work</a><a href="#contact">Contact</a></div>
-          <a className="back-top" href="#">BACK TO TOP ↑</a>
-        </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} ProFix Tech. All rights reserved.</span><span>FIX. BUILD. CONNECT.</span></div>
-      </footer>
+      <SiteFooter />ooter>
     </main>
   )
 }
