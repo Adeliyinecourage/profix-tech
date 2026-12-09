@@ -1,3 +1,6 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
 const services = [
   {
     number: '01',
@@ -37,13 +40,42 @@ const services = [
   },
 ]
 
+
+async function getHomepageServices() {
+  try {
+    const payload = await getPayload({ config })
+    const result = await payload.find({
+      collection: 'services',
+      where: { featured: { equals: true } },
+      sort: 'order',
+      limit: 6,
+      depth: 1,
+      draft: false,
+    })
+
+    if (result.docs.length === 0) return services
+
+    return result.docs.map((service, index) => ({
+      number: String(index + 1).padStart(2, '0'),
+      title: service.title,
+      description: service.summary,
+      tags: service.offerings?.map((offering) => offering.label).filter(Boolean).slice(0, 3) ?? [],
+    }))
+  } catch (error) {
+    console.error('Unable to load homepage services from Payload:', error)
+    return services
+  }
+}
+
 const capabilities = [
   { number: '01', title: 'Diagnose', text: 'We take time to understand the problem before recommending a solution.' },
   { number: '02', title: 'Design', text: 'We plan around your requirements, environment and budget.' },
   { number: '03', title: 'Deliver', text: 'We focus on careful implementation, clear communication and dependable results.' },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const homepageServices = await getHomepageServices()
+
   return (
     <main>
       <div className="announcement">
@@ -124,7 +156,7 @@ export default function HomePage() {
             <p>Whether you need a device fixed, a workplace connected or a new digital solution built, we bring the right technical thinking to the task.</p>
           </div>
           <div className="services-grid">
-            {services.map((service) => (
+            {homepageServices.map((service) => (
               <article className="service-card" key={service.number}>
                 <div className="service-top"><span>{service.number}</span><span className="service-arrow" aria-hidden="true">↗</span></div>
                 <h3>{service.title}</h3>
