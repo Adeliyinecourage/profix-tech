@@ -14,7 +14,6 @@ export const Bookings: CollectionConfig = {
     useAsTitle: 'reference',
     description: 'Track customer repair requests from first contact through collection.',
     defaultColumns: ['reference', 'customerName', 'phone', 'deviceType', 'model', 'status', 'createdAt'],
-    defaultSort: '-createdAt',
     listSearchableFields: ['reference', 'customerName', 'phone', 'email', 'model'],
     group: 'Customers',
   },
