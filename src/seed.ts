@@ -1,7 +1,20 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { serviceDepartments } from '@/collections/Services'
 
-const demoServices = [
+type DemoService = {
+  title: string
+  slug: string
+  department: (typeof serviceDepartments)[number]['value']
+  order: number
+  featured: boolean
+  icon: string
+  summary: string
+  offerings: string[]
+  faqs: { question: string; answer: string }[]
+}
+
+const demoServices: DemoService[] = [
   {
     title: 'Laptop and Computer Repair',
     slug: 'laptop-computer-repair',
@@ -206,7 +219,7 @@ async function seed() {
 
     const data = {
       ...service,
-      description: undefined,
+      offerings: service.offerings.map((label) => ({ label })),
       _status: 'published' as const,
     }
 
