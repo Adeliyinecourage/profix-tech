@@ -4,7 +4,7 @@ export function SiteHeader() {
       <div className="announcement">
         <div className="container announcement-inner">
           <span>Technology solutions for homes, businesses and institutions.</span>
-          <a href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
+          <a href="/#contact">Talk to our team <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <header className="site-header">
@@ -15,11 +15,10 @@ export function SiteHeader() {
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="/services">What we do</a>
-            <a href="/about">About us</a>
-            <a href="/projects">Our work</a>
-            <a href="/insights">Insights</a>
+            <a href="/#about">About us</a>
+            <a href="/#projects">Our work</a>
           </nav>
-          <a className="nav-cta" href="/contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+          <a className="nav-cta" href="/#contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
         </div>
       </header>
     </>
