@@ -1,0 +1,20 @@
+:root {
+  --navy: #0b1f3a;
+  --electric: #1f6bff;
+  --white: #ffffff;
+  --neutral-100: #f4f6f9;
+  --neutral-600: #5b6676;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}

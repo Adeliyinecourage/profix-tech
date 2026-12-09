@@ -1,0 +1,19 @@
+import type { CollectionConfig } from 'payload'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { isStaff, publishedOrStaff } from '@/access'
+import { slugField } from '@/fields/slug'
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', '_status', 'updatedAt'], group: 'Content' },
+  access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
+  versions: { drafts: true, maxPerDoc: 20 },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    slugField(),
+    { name: 'heroHeading', type: 'text' },
+    { name: 'heroSubheading', type: 'textarea' },
+    { name: 'heroImage', type: 'upload', relationTo: 'media' },
+    { name: 'content', type: 'richText', editor: lexicalEditor() },
+  ],
+}
