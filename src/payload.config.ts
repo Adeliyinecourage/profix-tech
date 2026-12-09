@@ -30,6 +30,9 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' — ProFix Tech Admin' },
+    components: {
+      beforeDashboard: ['@/components/admin/BeforeDashboard'],
+    },
   },
   collections: [Users, Media, Pages, Services, Projects, Products, Posts, Testimonials, Enquiries, Bookings],
   globals: [SiteSettings],
