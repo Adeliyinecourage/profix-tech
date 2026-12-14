@@ -123,6 +123,22 @@ async function getBrandLogo() {
   return null
 }
 
+function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <details className={mobile ? 'language-switcher language-switcher-mobile' : 'language-switcher'}>
+      <summary aria-label="Choose website language">
+        <span className="language-globe" aria-hidden="true">◎</span>
+        <span>EN</span>
+        <span className="language-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div className="language-menu">
+        <span className="language-current"><strong>English</strong><small>Current language</small></span>
+        <span className="language-unavailable" aria-disabled="true"><strong>Français</strong><small>French version coming soon</small></span>
+      </div>
+    </details>
+  )
+}
+
 export async function SiteHeader() {
   const [services, logo] = await Promise.all([getMenuServices(), getBrandLogo()])
 
@@ -155,6 +171,7 @@ export async function SiteHeader() {
             <a href="/#projects">Projects</a>
           </nav>
 
+          <LanguageSwitcher />
           <a className="nav-cta" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
 
           <details className="mobile-nav">
@@ -165,6 +182,7 @@ export async function SiteHeader() {
               <a href="/book-repair">Repairs</a>
               <a href="/about">About</a>
               <a href="/#projects">Projects</a>
+              <LanguageSwitcher mobile />
               <a href="/contact">Contact us</a>
             </div>
           </details>
