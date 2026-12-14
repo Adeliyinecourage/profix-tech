@@ -44,8 +44,8 @@ export default buildConfig({
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || '' },
-    // Schema changes go through migrations (`npm run migrate:create`, `npm run migrate`).
-    push: process.env.NODE_ENV !== 'production',
+    // Keep schema changes explicit and versioned through Payload migrations.
+    push: false,
   }),
   cors: [siteUrl],
   csrf: [siteUrl],
