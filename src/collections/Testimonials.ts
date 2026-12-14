@@ -8,8 +8,8 @@ export const Testimonials: CollectionConfig = {
   versions: { drafts: true },
   fields: [
     { name: 'authorName', type: 'text', required: true },
-    { name: 'authorRole', type: 'text', admin: { description: 'e.g. "Operations Manager, Acme Ltd".' } },
-    { name: 'quote', type: 'textarea', required: true },
+    { name: 'authorRole', type: 'text', localized: true, admin: { description: 'e.g. "Operations Manager, Acme Ltd".' } },
+    { name: 'quote', type: 'textarea', required: true, localized: true },
     { name: 'rating', type: 'number', min: 1, max: 5, defaultValue: 5 },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'service', type: 'relationship', relationTo: 'services' },
