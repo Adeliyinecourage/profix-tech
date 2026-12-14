@@ -86,6 +86,8 @@ export default async function AboutPage() {
   const page = await getAboutPage()
   const heroImage =
     typeof page?.heroImage === 'object' && page.heroImage !== null ? page.heroImage : null
+  const storyImage =
+    typeof page?.storyImage === 'object' && page.storyImage !== null ? page.storyImage : null
   const content = page?.content as unknown as { root?: { children?: RichNode[] } } | null
 
   return (
@@ -129,18 +131,36 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="about-image-section">
-          <div className="container">
-            {heroImage?.url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="about-feature-image" src={heroImage.url} alt={heroImage.alt || 'ProFix Tech'} />
-            ) : (
-              <div className="about-image-placeholder">
-                <span>PROFIX TECH</span>
-                <strong>Fix.<br />Build.<br />Connect.</strong>
-                <small>REPAIR · INFRASTRUCTURE · SECURITY · DIGITAL</small>
-              </div>
-            )}
+        {heroImage?.url && (
+          <section className="about-image-section" aria-label="ProFix Tech">
+            <div className="container">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="about-feature-image" src={heroImage.url} alt={heroImage.alt || 'ProFix Tech technology services'} />
+            </div>
+          </section>
+        )}
+
+        <section className="about-story section-pad">
+          <div className="container about-story-grid">
+            <div className="about-story-visual">
+              {storyImage?.url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={storyImage.url} alt={storyImage.alt || 'ProFix Tech at work'} />
+              ) : (
+                <div className="about-story-placeholder">
+                  <span>PROFIX TECH</span>
+                  <strong>Fix.<br />Build.<br />Connect.</strong>
+                  <small>TECHNOLOGY THAT WORKS FOR PEOPLE</small>
+                </div>
+              )}
+              <div className="about-story-image-caption"><span>OUR STORY</span><span>01 / PROFIX TECH</span></div>
+            </div>
+            <div className="about-story-copy">
+              <div className="section-kicker"><span>OUR STORY</span><i /></div>
+              <h2>{page?.storyHeading || 'A practical approach to technology.'}</h2>
+              <p>{page?.storyText || 'ProFix Tech brings device repair, electronics expertise and connected technology services together. We focus on understanding each customer’s needs, explaining practical options and delivering solutions designed around real-world use.'}</p>
+              <a className="text-link" href="/services">Discover what we do <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
 
