@@ -780,8 +780,8 @@
         }
       },
       "indexes": {
-        "pages_meta_meta_image_idx": {
-          "name": "pages_meta_meta_image_idx",
+        "pages_meta_meta_image_idx_locales_idx": {
+          "name": "pages_meta_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "meta_image_id",
@@ -1268,8 +1268,8 @@
         }
       },
       "indexes": {
-        "_pages_v_version_meta_version_meta_image_idx": {
-          "name": "_pages_v_version_meta_version_meta_image_idx",
+        "_pages_v_version_meta_version_meta_image_idx_locales_idx": {
+          "name": "_pages_v_version_meta_version_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "version_meta_image_id",
@@ -2010,8 +2010,8 @@
         }
       },
       "indexes": {
-        "services_meta_meta_image_idx": {
-          "name": "services_meta_meta_image_idx",
+        "services_meta_meta_image_idx_locales_idx": {
+          "name": "services_meta_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "meta_image_id",
@@ -2904,8 +2904,8 @@
         }
       },
       "indexes": {
-        "_services_v_version_meta_version_meta_image_idx": {
-          "name": "_services_v_version_meta_version_meta_image_idx",
+        "_services_v_version_meta_version_meta_image_idx_locales_idx": {
+          "name": "_services_v_version_meta_version_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "version_meta_image_id",
@@ -3342,8 +3342,8 @@
         }
       },
       "indexes": {
-        "projects_meta_meta_image_idx": {
-          "name": "projects_meta_meta_image_idx",
+        "projects_meta_meta_image_idx_locales_idx": {
+          "name": "projects_meta_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "meta_image_id",
@@ -4057,8 +4057,8 @@
         }
       },
       "indexes": {
-        "_projects_v_version_meta_version_meta_image_idx": {
-          "name": "_projects_v_version_meta_version_meta_image_idx",
+        "_projects_v_version_meta_version_meta_image_idx_locales_idx": {
+          "name": "_projects_v_version_meta_version_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "version_meta_image_id",
@@ -4778,8 +4778,8 @@
         }
       },
       "indexes": {
-        "products_meta_meta_image_idx": {
-          "name": "products_meta_meta_image_idx",
+        "products_meta_meta_image_idx_locales_idx": {
+          "name": "products_meta_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "meta_image_id",
@@ -5521,8 +5521,8 @@
         }
       },
       "indexes": {
-        "_products_v_version_meta_version_meta_image_idx": {
-          "name": "_products_v_version_meta_version_meta_image_idx",
+        "_products_v_version_meta_version_meta_image_idx_locales_idx": {
+          "name": "_products_v_version_meta_version_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "version_meta_image_id",
@@ -5864,8 +5864,8 @@
         }
       },
       "indexes": {
-        "posts_meta_meta_image_idx": {
-          "name": "posts_meta_meta_image_idx",
+        "posts_meta_meta_image_idx_locales_idx": {
+          "name": "posts_meta_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "meta_image_id",
@@ -6347,8 +6347,8 @@
         }
       },
       "indexes": {
-        "_posts_v_version_meta_version_meta_image_idx": {
-          "name": "_posts_v_version_meta_version_meta_image_idx",
+        "_posts_v_version_meta_version_meta_image_idx_locales_idx": {
+          "name": "_posts_v_version_meta_version_meta_image_idx_locales_idx",
           "columns": [
             {
               "expression": "version_meta_image_id",
