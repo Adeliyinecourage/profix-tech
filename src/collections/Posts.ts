@@ -10,7 +10,7 @@ export const Posts: CollectionConfig = {
   access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     {
       name: 'category',
@@ -26,8 +26,8 @@ export const Posts: CollectionConfig = {
     },
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
     { name: 'author', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar' } },
-    { name: 'excerpt', type: 'textarea', maxLength: 300 },
+    { name: 'excerpt', type: 'textarea', maxLength: 300, localized: true },
     { name: 'coverImage', type: 'upload', relationTo: 'media' },
-    { name: 'body', type: 'richText', editor: lexicalEditor(), required: true },
+    { name: 'body', type: 'richText', editor: lexicalEditor(), required: true, localized: true },
   ],
 }
