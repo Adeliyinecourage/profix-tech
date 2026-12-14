@@ -36,6 +36,11 @@ export default buildConfig({
   },
   collections: [Users, Media, Pages, Services, Projects, Products, Posts, Testimonials, Enquiries, Bookings],
   globals: [SiteSettings],
+  localization: {
+    locales: ['en', 'fr'],
+    defaultLocale: 'en',
+    fallback: true,
+  },
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || '' },
