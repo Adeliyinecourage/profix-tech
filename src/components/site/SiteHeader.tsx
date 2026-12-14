@@ -165,25 +165,27 @@ export async function SiteHeader() {
 
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="/">Home</a>
-            <DesktopServicesMenu services={services} />
-            <a href="/book-repair">Repairs</a>
             <a href="/about">About</a>
+            <DesktopServicesMenu services={services} />
             <a href="/#projects">Projects</a>
+            <a href="https://shop.profixgh.com">Shop <span className="nav-external" aria-hidden="true">↗</span></a>
+            <a href="/contact">Contact</a>
           </nav>
 
           <LanguageSwitcher />
-          <a className="nav-cta" href="/contact">Contact us <span aria-hidden="true">↗</span></a>
+          <a className="nav-cta" href="/book-repair">Book a repair <span aria-hidden="true">↗</span></a>
 
           <details className="mobile-nav">
             <summary aria-label="Open navigation menu"><span className="menu-icon" aria-hidden="true"><i /><i /><i /></span></summary>
             <div className="mobile-nav-panel">
               <a href="/">Home</a>
-              <MobileServicesMenu services={services} />
-              <a href="/book-repair">Repairs</a>
               <a href="/about">About</a>
+              <MobileServicesMenu services={services} />
               <a href="/#projects">Projects</a>
+              <a href="https://shop.profixgh.com">Shop <span aria-hidden="true">↗</span></a>
+              <a href="/contact">Contact</a>
               <LanguageSwitcher mobile />
-              <a href="/contact">Contact us</a>
+              <a className="mobile-booking-link" href="/book-repair">Book a repair <span aria-hidden="true">↗</span></a>
             </div>
           </details>
         </div>
