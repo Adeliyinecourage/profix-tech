@@ -9,7 +9,7 @@ export const Products: CollectionConfig = {
   access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
   versions: { drafts: true, maxPerDoc: 10 },
   fields: [
-    { name: 'name', type: 'text', required: true },
+    { name: 'name', type: 'text', required: true, localized: true },
     slugField(),
     {
       name: 'category',
@@ -24,7 +24,7 @@ export const Products: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
-    { name: 'brand', type: 'text', admin: { position: 'sidebar' } },
+    { name: 'brand', type: 'text', localized: true, admin: { position: 'sidebar' } },
     {
       name: 'condition',
       type: 'select',
@@ -51,19 +51,19 @@ export const Products: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
-    { name: 'shortDescription', type: 'textarea', maxLength: 280 },
+    { name: 'shortDescription', type: 'textarea', maxLength: 280, localized: true },
     {
       name: 'images',
       type: 'array',
       fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
     },
-    { name: 'description', type: 'richText', editor: lexicalEditor() },
+    { name: 'description', type: 'richText', editor: lexicalEditor(), localized: true },
     {
       name: 'specifications',
       type: 'array',
       fields: [
-        { name: 'label', type: 'text', required: true },
-        { name: 'value', type: 'text', required: true },
+        { name: 'label', type: 'text', required: true, localized: true },
+        { name: 'value', type: 'text', required: true, localized: true },
       ],
     },
   ],
