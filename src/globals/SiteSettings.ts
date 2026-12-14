@@ -7,8 +7,8 @@ export const SiteSettings: GlobalConfig = {
   admin: { group: 'Administration' },
   access: { read: () => true, update: isStaff },
   fields: [
-    { name: 'companyName', type: 'text', defaultValue: 'ProFix Tech', required: true },
-    { name: 'tagline', type: 'text', defaultValue: 'Fix. Build. Connect.' },
+    { name: 'companyName', type: 'text', defaultValue: 'ProFix Tech', required: true, localized: true },
+    { name: 'tagline', type: 'text', defaultValue: 'Fix. Build. Connect.', localized: true },
     {
       name: 'logo',
       type: 'upload',
@@ -33,7 +33,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'phone', type: 'text' },
         { name: 'whatsappNumber', type: 'text', admin: { description: 'International format without + or spaces, e.g. 233XXXXXXXXX.' } },
         { name: 'email', type: 'email' },
-        { name: 'openingHours', type: 'textarea' },
+        { name: 'openingHours', type: 'textarea', localized: true },
       ],
     },
     {
@@ -41,8 +41,8 @@ export const SiteSettings: GlobalConfig = {
       type: 'array',
       labels: { singular: 'Location', plural: 'Locations' },
       fields: [
-        { name: 'name', type: 'text', required: true, admin: { description: 'e.g. Accra workshop' } },
-        { name: 'address', type: 'textarea', required: true },
+        { name: 'name', type: 'text', required: true, localized: true, admin: { description: 'e.g. Accra workshop' } },
+        { name: 'address', type: 'textarea', required: true, localized: true },
         { name: 'mapUrl', type: 'text' },
       ],
     },
