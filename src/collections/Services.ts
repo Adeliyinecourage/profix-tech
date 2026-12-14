@@ -19,7 +19,7 @@ export const Services: CollectionConfig = {
   access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     {
       name: 'department',
@@ -30,24 +30,24 @@ export const Services: CollectionConfig = {
     },
     { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar', description: 'Lower numbers appear first.' } },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Show on the homepage.' } },
-    { name: 'summary', type: 'textarea', required: true, maxLength: 280 },
+    { name: 'summary', type: 'textarea', required: true, maxLength: 280, localized: true },
     { name: 'icon', type: 'text', admin: { description: 'Icon name used by the design system.' } },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'description', type: 'richText', editor: lexicalEditor() },
+    { name: 'description', type: 'richText', editor: lexicalEditor(), localized: true },
     {
       name: 'offerings',
       type: 'array',
       labels: { singular: 'Offering', plural: 'Offerings' },
       admin: { description: 'Bullet list of what is covered, e.g. "Screen replacement".' },
-      fields: [{ name: 'label', type: 'text', required: true }],
+      fields: [{ name: 'label', type: 'text', required: true, localized: true }],
     },
     {
       name: 'faqs',
       type: 'array',
       labels: { singular: 'FAQ', plural: 'FAQs' },
       fields: [
-        { name: 'question', type: 'text', required: true },
-        { name: 'answer', type: 'textarea', required: true },
+        { name: 'question', type: 'text', required: true, localized: true },
+        { name: 'answer', type: 'textarea', required: true, localized: true },
       ],
     },
     {
