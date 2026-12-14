@@ -102,14 +102,14 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'fr') | ('en' | 'fr')[];
   globals: {
     'site-settings': SiteSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
-  locale: null;
+  locale: 'en' | 'fr';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -229,7 +229,22 @@ export interface Page {
   slug: string;
   heroHeading?: string | null;
   heroSubheading?: string | null;
+  /**
+   * Optional wide image for the page hero or banner.
+   */
   heroImage?: (number | null) | Media;
+  /**
+   * Heading for the About page story section.
+   */
+  storyHeading?: string | null;
+  /**
+   * A short, factual introduction to the company. Avoid unverified claims.
+   */
+  storyText?: string | null;
+  /**
+   * Separate image used only in the About page story section.
+   */
+  storyImage?: (number | null) | Media;
   content?: {
     root: {
       type: string;
@@ -514,6 +529,8 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Follow up on general questions, product enquiries and corporate quotation requests.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -527,8 +544,17 @@ export interface Enquiry {
   service?: (number | null) | Service;
   product?: (number | null) | Product;
   message: string;
+  /**
+   * Customer-provided budget or expected project range.
+   */
   budgetRange?: string | null;
+  /**
+   * Keep this updated so the team knows the next step.
+   */
   status?: ('new' | 'in-progress' | 'quoted' | 'won' | 'closed') | null;
+  /**
+   * Private follow-up notes for admins and technicians only.
+   */
   internalNotes?: string | null;
   /**
    * Customer agreed to be contacted and to the Privacy Policy.
@@ -538,13 +564,15 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
+ * Track customer repair requests from first contact through collection.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookings".
  */
 export interface Booking {
   id: number;
   /**
-   * Generated automatically.
+   * Generated automatically for tracking.
    */
   reference?: string | null;
   customerName: string;
@@ -559,6 +587,9 @@ export interface Booking {
   serviceMode?: ('drop-off' | 'pickup') | null;
   location?: ('accra' | 'bolgatanga' | 'other') | null;
   preferredDate?: string | null;
+  /**
+   * Update this as the repair progresses.
+   */
   status?:
     | (
         | 'received'
@@ -572,9 +603,12 @@ export interface Booking {
       )
     | null;
   /**
-   * GHS
+   * Quote in Ghana cedis (GHS). Visible only to admins and technicians.
    */
   quotedPrice?: number | null;
+  /**
+   * Private workshop notes. Never shared with the customer.
+   */
   internalNotes?: string | null;
   consent: boolean;
   updatedAt: string;
@@ -773,6 +807,9 @@ export interface PagesSelect<T extends boolean = true> {
   heroHeading?: T;
   heroSubheading?: T;
   heroImage?: T;
+  storyHeading?: T;
+  storyText?: T;
+  storyImage?: T;
   content?: T;
   meta?:
     | T
@@ -1029,7 +1066,24 @@ export interface SiteSetting {
   id: number;
   companyName: string;
   tagline?: string | null;
+  /**
+   * Main brand logo used in the website header and footer. Prefer a transparent PNG or WebP file with enough clear space around the mark.
+   */
   logo?: (number | null) | Media;
+  homepageImages?: {
+    /**
+     * Main homepage hero photo.
+     */
+    heroImage?: (number | null) | Media;
+    /**
+     * Small overlapping image in the homepage hero.
+     */
+    detailImage?: (number | null) | Media;
+    /**
+     * Large image in the homepage project showcase.
+     */
+    projectImage?: (number | null) | Media;
+  };
   contact?: {
     phone?: string | null;
     /**
@@ -1075,6 +1129,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   companyName?: T;
   tagline?: T;
   logo?: T;
+  homepageImages?:
+    | T
+    | {
+        heroImage?: T;
+        detailImage?: T;
+        projectImage?: T;
+      };
   contact?:
     | T
     | {
