@@ -13,7 +13,10 @@ export const Pages: CollectionConfig = {
     slugField(),
     { name: 'heroHeading', type: 'text' },
     { name: 'heroSubheading', type: 'textarea' },
-    { name: 'heroImage', type: 'upload', relationTo: 'media' },
+    { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { description: 'Optional wide image for the page hero or banner.' } },
+    { name: 'storyHeading', type: 'text', admin: { description: 'Heading for the About page story section.' } },
+    { name: 'storyText', type: 'textarea', admin: { description: 'A short, factual introduction to the company. Avoid unverified claims.' } },
+    { name: 'storyImage', type: 'upload', relationTo: 'media', admin: { description: 'Separate image used only in the About page story section.' } },
     { name: 'content', type: 'richText', editor: lexicalEditor() },
   ],
 }
