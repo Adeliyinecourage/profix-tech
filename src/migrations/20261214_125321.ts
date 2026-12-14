@@ -80,16 +80,16 @@ CREATE INDEX "site_settings_locations_locales_parent_idx" ON "public"."site_sett
 CREATE UNIQUE INDEX "site_settings_locales_locale_parent_unique" ON "public"."site_settings_locales" ("_locale", "_parent_id");
 CREATE INDEX "site_settings_locales_parent_idx" ON "public"."site_settings_locales" ("_parent_id");
 
-CREATE INDEX "pages_meta_meta_image_idx" ON "public"."pages_locales" ("meta_image_id", "_locale");
-CREATE INDEX "_pages_v_version_meta_version_meta_image_idx" ON "public"."_pages_v_locales" ("version_meta_image_id", "_locale");
-CREATE INDEX "services_meta_meta_image_idx" ON "public"."services_locales" ("meta_image_id", "_locale");
-CREATE INDEX "_services_v_version_meta_version_meta_image_idx" ON "public"."_services_v_locales" ("version_meta_image_id", "_locale");
-CREATE INDEX "projects_meta_meta_image_idx" ON "public"."projects_locales" ("meta_image_id", "_locale");
-CREATE INDEX "_projects_v_version_meta_version_meta_image_idx" ON "public"."_projects_v_locales" ("version_meta_image_id", "_locale");
-CREATE INDEX "products_meta_meta_image_idx" ON "public"."products_locales" ("meta_image_id", "_locale");
-CREATE INDEX "_products_v_version_meta_version_meta_image_idx" ON "public"."_products_v_locales" ("version_meta_image_id", "_locale");
-CREATE INDEX "posts_meta_meta_image_idx" ON "public"."posts_locales" ("meta_image_id", "_locale");
-CREATE INDEX "_posts_v_version_meta_version_meta_image_idx" ON "public"."_posts_v_locales" ("version_meta_image_id", "_locale");
+CREATE INDEX "pages_meta_meta_image_idx_locales_idx" ON "public"."pages_locales" ("meta_image_id", "_locale");
+CREATE INDEX "_pages_v_version_meta_version_meta_image_idx_locales_idx" ON "public"."_pages_v_locales" ("version_meta_image_id", "_locale");
+CREATE INDEX "services_meta_meta_image_idx_locales_idx" ON "public"."services_locales" ("meta_image_id", "_locale");
+CREATE INDEX "_services_v_version_meta_version_meta_image_idx_locales_idx" ON "public"."_services_v_locales" ("version_meta_image_id", "_locale");
+CREATE INDEX "projects_meta_meta_image_idx_locales_idx" ON "public"."projects_locales" ("meta_image_id", "_locale");
+CREATE INDEX "_projects_v_version_meta_version_meta_image_idx_locales_idx" ON "public"."_projects_v_locales" ("version_meta_image_id", "_locale");
+CREATE INDEX "products_meta_meta_image_idx_locales_idx" ON "public"."products_locales" ("meta_image_id", "_locale");
+CREATE INDEX "_products_v_version_meta_version_meta_image_idx_locales_idx" ON "public"."_products_v_locales" ("version_meta_image_id", "_locale");
+CREATE INDEX "posts_meta_meta_image_idx_locales_idx" ON "public"."posts_locales" ("meta_image_id", "_locale");
+CREATE INDEX "_posts_v_version_meta_version_meta_image_idx_locales_idx" ON "public"."_posts_v_locales" ("version_meta_image_id", "_locale");
 
 INSERT INTO services_locales (title, summary, description, meta_title, meta_description, meta_image_id, _locale, _parent_id)
 SELECT title, summary, description, meta_title, meta_description, meta_image_id, 'en', id FROM services;
