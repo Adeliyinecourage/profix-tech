@@ -94,6 +94,47 @@ INSERT INTO _services_v_version_faqs_locales (question, answer, _locale, _parent
 SELECT question, answer, 'en', id FROM _services_v_version_faqs;
 INSERT INTO site_settings_locales (company_name, tagline, contact_opening_hours, _locale, _parent_id)
 SELECT company_name, tagline, contact_opening_hours, 'en', id FROM site_settings;
+INSERT INTO pages_locales (title, hero_heading, hero_subheading, story_heading, story_text, content, meta_title, meta_description, meta_image_id, _locale, _parent_id)
+SELECT title, hero_heading, hero_subheading, story_heading, story_text, content, meta_title, meta_description, meta_image_id, 'en', id FROM pages;
+INSERT INTO _pages_v_locales (version_title, version_hero_heading, version_hero_subheading, version_story_heading, version_story_text, version_content, version_meta_title, version_meta_description, version_meta_image_id, _locale, _parent_id)
+SELECT version_title, version_hero_heading, version_hero_subheading, version_story_heading, version_story_text, version_content, version_meta_title, version_meta_description, version_meta_image_id, 'en', id FROM _pages_v;
+INSERT INTO projects_locales (title, client, location, summary, details, meta_title, meta_description, meta_image_id, _locale, _parent_id)
+SELECT title, client, location, summary, details, meta_title, meta_description, meta_image_id, 'en', id FROM projects;
+INSERT INTO _projects_v_locales (version_title, version_client, version_location, version_summary, version_details, version_meta_title, version_meta_description, version_meta_image_id, _locale, _parent_id)
+SELECT version_title, version_client, version_location, version_summary, version_details, version_meta_title, version_meta_description, version_meta_image_id, 'en', id FROM _projects_v;
+INSERT INTO products_locales (name, brand, short_description, description, meta_title, meta_description, meta_image_id, _locale, _parent_id)
+SELECT name, brand, short_description, description, meta_title, meta_description, meta_image_id, 'en', id FROM products;
+INSERT INTO products_specifications_locales (label, value, _locale, _parent_id)
+SELECT label, value, 'en', id FROM products_specifications;
+INSERT INTO _products_v_locales (version_name, version_brand, version_short_description, version_description, version_meta_title, version_meta_description, version_meta_image_id, _locale, _parent_id)
+SELECT version_name, version_brand, version_short_description, version_description, version_meta_title, version_meta_description, version_meta_image_id, 'en', id FROM _products_v;
+INSERT INTO _products_v_version_specifications_locales (label, value, _locale, _parent_id)
+SELECT label, value, 'en', id FROM _products_v_version_specifications;
+INSERT INTO posts_locales (title, excerpt, body, meta_title, meta_description, meta_image_id, _locale, _parent_id)
+SELECT title, excerpt, body, meta_title, meta_description, meta_image_id, 'en', id FROM posts;
+INSERT INTO _posts_v_locales (version_title, version_excerpt, version_body, version_meta_title, version_meta_description, version_meta_image_id, _locale, _parent_id)
+SELECT version_title, version_excerpt, version_body, version_meta_title, version_meta_description, version_meta_image_id, 'en', id FROM _posts_v;
+INSERT INTO testimonials_locales (author_role, quote, _locale, _parent_id)
+SELECT author_role, quote, 'en', id FROM testimonials;
+INSERT INTO _testimonials_v_locales (version_author_role, version_quote, _locale, _parent_id)
+SELECT version_author_role, version_quote, 'en', id FROM _testimonials_v;
+UPDATE _pages_v SET published_locale = 'en' WHERE published_locale IS NULL;
+UPDATE _services_v SET published_locale = 'en' WHERE published_locale IS NULL;
+UPDATE _projects_v SET published_locale = 'en' WHERE published_locale IS NULL;
+UPDATE _products_v SET published_locale = 'en' WHERE published_locale IS NULL;
+UPDATE _posts_v SET published_locale = 'en' WHERE published_locale IS NULL;
+UPDATE _testimonials_v SET published_locale = 'en' WHERE published_locale IS NULL;
+ALTER TABLE pages_locales ADD CONSTRAINT pages_locales_meta_image_fk FOREIGN KEY (meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE _pages_v_locales ADD CONSTRAINT pages_v_locales_meta_image_fk FOREIGN KEY (version_meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE services_locales ADD CONSTRAINT services_locales_meta_image_fk FOREIGN KEY (meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE _services_v_locales ADD CONSTRAINT services_v_locales_meta_image_fk FOREIGN KEY (version_meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE projects_locales ADD CONSTRAINT projects_locales_meta_image_fk FOREIGN KEY (meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE _projects_v_locales ADD CONSTRAINT projects_v_locales_meta_image_fk FOREIGN KEY (version_meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE products_locales ADD CONSTRAINT products_locales_meta_image_fk FOREIGN KEY (meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE _products_v_locales ADD CONSTRAINT products_v_locales_meta_image_fk FOREIGN KEY (version_meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE posts_locales ADD CONSTRAINT posts_locales_meta_image_fk FOREIGN KEY (meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+ALTER TABLE _posts_v_locales ADD CONSTRAINT posts_v_locales_meta_image_fk FOREIGN KEY (version_meta_image_id) REFERENCES media(id) ON DELETE SET NULL;
+
 INSERT INTO site_settings_locations_locales (name, address, _locale, _parent_id)
 SELECT name, address, 'en', id FROM site_settings_locations;
 `)
