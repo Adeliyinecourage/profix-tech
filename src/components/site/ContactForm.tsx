@@ -78,7 +78,7 @@ export function ContactForm() {
       </div>
       <label className="contact-form-consent">
         <input type="checkbox" name="consent" required />
-        <span>I agree that ProFix Tech may use these details to respond to my enquiry, in line with the <a href="/privacy-policy">Privacy Policy</a>. <b>*</b></span>
+        <span>I agree that ProFix Tech may use these details to respond to my enquiry. <b>*</b></span>
       </label>
       <div className="contact-form-submit">
         <p>We’ll only use your details to respond to your enquiry.</p>
